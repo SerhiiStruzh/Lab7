@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Заголовок -->
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Автоматична система контролю винного погребу"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp"/>
+
+        <!-- Статус підключення -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Підключення..."
+            android:textSize="14sp"
+            android:gravity="center"
+            android:paddingBottom="16dp"/>
+
+        <!-- Картка з даними сенсорів -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardElevation="4dp"
+            app:cardCornerRadius="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Поточні показники"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:paddingBottom="12dp"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvTemp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Температура: -- °C"
+                    android:textSize="16sp"
+                    android:paddingVertical="4dp"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvHumidity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Вологість: -- %"
+                    android:textSize="16sp"
+                    android:paddingVertical="4dp"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvLight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Освітлення: -- lux"
+                    android:textSize="16sp"
+                    android:paddingVertical="4dp"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Графік -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_marginBottom="16dp"
+            app:cardElevation="4dp"
+            app:cardCornerRadius="8dp">
+
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/chart"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="8dp"/>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Статистика -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Записів: 0"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:paddingBottom="16dp"/>
+
+        <!-- Стан пристроїв -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardElevation="4dp"
+            app:cardCornerRadius="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Стан автоматичних пристроїв"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:paddingBottom="8dp"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="(Система керується автоматично)"
+                    android:textSize="12sp"
+                    android:textStyle="italic"
+                    android:paddingBottom="12dp"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvCooling"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Система охолодження: Вимкнено"
+                    android:textSize="14sp"
+                    android:paddingVertical="6dp"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvHumidifier"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Зволожувач повітря: Вимкнено"
+                    android:textSize="14sp"
+                    android:paddingVertical="6dp"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvBlinds"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Автоматичні жалюзі: Позиція 1 (Відкрито)"
+                    android:textSize="14sp"
+                    android:paddingVertical="6dp"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Кнопка синхронізації -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Синхронізувати з Firebase"
+            android:textSize="16sp"
+            app:icon="@android:drawable/ic_menu_upload"/>
+
+    </LinearLayout>
+</ScrollView>
